@@ -4,16 +4,14 @@
 
 # StrideLab
 
-### Most training apps treat athletes like spreadsheets—and lock their data in the cloud. StrideLab doesn't.
-
-**An offline-first, multi-discipline coaching engine for Android—built for runners, lifters, and hybrid athletes who want real periodization without cloud lock-in.**
+**An offline-first Android coaching app for runners, lifters, and hybrid athletes.**
 
 ![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![UI](https://img.shields.io/badge/UI-Jetpack%20Compose%20%C2%B7%20AMOLED-00E5FF?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Private%20Alpha-FF9100?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-Closed%20Source-1F242D?style=for-the-badge)
 
-*Public product & architecture showcase. Source code and installable APKs are **not** publicly distributed.*
+*Public product and architecture showcase. Source code and installable APKs are not distributed here.*
 
 </div>
 
@@ -21,23 +19,25 @@
 
 ## Why StrideLab Exists
 
-If you train seriously—especially across more than one discipline—you already know how broken modern fitness apps are:
+Training across running, strength, and conditioning usually means juggling separate apps that know nothing about each other. A running app pushes mileage without knowing you squatted heavy yesterday. A lifting app ignores your Sunday long run. And most of them lock basic planning behind cloud accounts or subscriptions.
 
-| The Problem | What StrideLab Did About It |
+StrideLab was built to fix four concrete problems:
+
+| The Problem | How StrideLab Solves It |
 | :--- | :--- |
-| **Cookie-cutter templates** that hand every beginner arbitrary 4 km/day targets and every intermediate runner the same recycled PDF. | **History-calibrated, on-device generation.** StrideLab reads your actual completed weeks, longest recent run, and available equipment—giving true beginners progressive *time-only* run/walk cycles instead of fabricated mileage. |
-| **Siloed single-sport apps.** Your running app has no idea you did heavy squats yesterday; your lifting app doesn't care you have a 22 km long run on Sunday. | **Cross-discipline interference awareness.** Separate engines for Running, Strength, Calisthenics, Conditioning, and Mobility coordinate around shared recovery spacing, hard-day limits, and optional daily time caps. |
-| **Reckless "AI" auto-adjustments** that silently overwrite your week or pile missed mileage onto tomorrow. | **Blueprint Preview + Reversible Adaptation.** Every plan opens as an in-memory preview first. When you scale a session (`-2` to `+2`) or swap a movement, StrideLab adapts deterministically—never pushing "catch-up" mileage—with full local undo. |
-| **Cloud lock-in & paywalled telemetry.** Lose signal on a trail or skip an account sign-up, and half the app stops working. | **100% Offline-First in Local Mode.** Plan generation, guided execution, FIT workout export, encrypted backups, and Garmin Personal API syncing all work locally—even signed out. |
+| Cookie-cutter templates hand beginners arbitrary daily mileage targets and give experienced runners recycled PDFs. | Plans generate on-device from your recent completed weeks, longest recent run, and available gear. True beginners get progressive time-only run/walk cycles instead of made-up distance goals. |
+| Single-sport apps ignore fatigue from other training. | Separate engines for Running, Strength, Calisthenics, Conditioning, and Mobility coordinate around shared recovery spacing, hard-day limits, and optional daily time caps. |
+| Aggressive auto-adjustments silently rewrite your week or dump missed mileage onto the next day. | Every plan opens as an in-memory Blueprint Preview first. Scaling a session (`-2` to `+2`) or swapping an exercise happens deterministically without pushing catch-up mileage onto other days, and every change keeps a local undo revision. |
+| Cloud lock-in breaks the app when you lose signal or skip creating an account. | Local Mode runs offline end to end. Plan generation, guided workouts, FIT export, encrypted backups, and Garmin Personal API syncing all work without a cloud account. |
 
 ---
 
-## What Makes StrideLab Different
+## Key Strengths
 
-- **Real Periodization, Not Random Workouts** — Every plan is structured around **3:1 loading/recovery macrocycles**, goal-specific race tapers (5K to Marathon), strict weekly volume budgets, and day-to-day load shaping that automatically eases sessions before long runs or after hard efforts.
-- **Six Specialized Engines Working as One** — Instead of one generic prompt trying to do everything, StrideLab routes each goal to a dedicated, deterministic coaching engine while a central intelligence layer watches readiness, fatigue, and health holds across your whole calendar.
-- **Built for Hybrid Reality** — Stack up to six training tracks (e.g., Marathon prep + 2-day Strength + Mobility/Plyo support) with priority-ranked placement so your primary goal never gets crowded out.
-- **Zero Fluff, Pure AMOLED Focus** — Native Jetpack Compose UI designed for pitch-black OLED screens: fast, quiet, battery-friendly, and free of social-feed clutter.
+- Structured around **3:1 loading and recovery macrocycles** with goal-specific race tapers (5K, 10K, Half Marathon, Marathon) and strict weekly volume budgets.
+- Coordinates **up to six stacked training tracks** (such as marathon prep alongside strength, calisthenics, and mobility) using priority-ranked placement so your primary goal keeps its schedule.
+- Shapes day-to-day recovery load automatically, easing volume before long runs, after hard sessions, and on days sandwiched between demanding workouts.
+- Native Jetpack Compose interface on a pitch-black AMOLED theme, keeping screens fast to scan without social-feed clutter.
 
 ---
 
@@ -54,40 +54,42 @@ flowchart LR
     G -->|Reversible Local Diffs| F
 ```
 
-1. **Calibrate to Reality** — Evaluates recent training volume, longest run, and equipment on-device.
-2. **Shape the Macrocycle** — Enforces weekly mileage budgets, 3:1 deload weeks, and race tapers.
-3. **Coordinate Across Disciplines** — Places quality sessions, long runs, strength splits, and supporting work with hard-day spacing and daily time-budget guards.
-4. **Shape Day-to-Day Recovery** — Scales easy/recovery volume around hard days and long runs so fatigue doesn't compound silently.
-5. **Preview Before Committing** — Inspect every week, dose, and targeted muscle group in the **Blueprint Preview** before a single session is saved.
-6. **Adapt Without Breaking the Week** — Adjust difficulty (`-2` to `+2`), swap movements easier/harder, or accept opt-in aerobic-efficiency progressions—all backed by local rollback revisions.
+1. **Calibrate to your baseline.** Evaluates recent training volume, longest run, and equipment on-device.
+2. **Shape the macrocycle.** Enforces weekly mileage budgets, 3:1 deload weeks, and race tapers.
+3. **Coordinate across disciplines.** Places quality sessions, long runs, strength splits, and supporting work with hard-day spacing and daily time-budget guards.
+4. **Shape day-to-day recovery.** Scales easy and recovery volume around hard days and long runs so fatigue stays manageable.
+5. **Preview before committing.** Lets you inspect every week, session dose, and targeted muscle group in the Blueprint Preview before anything is saved.
+6. **Adapt with rollback.** Supports `-2` to `+2` difficulty scaling, easier/harder movement swaps, and opt-in aerobic-efficiency progressions, each backed by local undo revisions.
 
 ---
 
-## Inside the Multi-Engine Architecture
+## Multi-Engine Coaching Architecture
 
-| Engine | Role | How It Helps You |
+Each training goal routes to a specialized coaching engine while a central intelligence layer tracks readiness and health holds across your calendar:
+
+| Engine | Focus | What It Handles |
 | :--- | :--- | :--- |
-| **Running Engine (1.5)** | Endurance & Race Prep | Weekly volume budgeting, 3:1 deloads, race tapers, time-only beginner run/walk onboarding, pace/HR zone calibration, and quality session construction. |
-| **Strength Engine (1.6)** | Hypertrophy & Force | 1–6 day splits, progressive overload, equipment-matched exercise selection, and target RIR/effort cues. |
-| **Calisthenics Engine (1.7)** | Bodyweight & Skills | 1–6 day bodyweight & skill progressions with deterministic easier/harder movement alternatives. |
-| **Hybrid & Conditioning Engine (1.8)** | Multi-Sport & Metabolic | Coordinates combined multi-discipline plans (up to 6 tracks), balancing hard lower-body, plyometric, and interval exposures against daily time caps. |
-| **Supporting Coach Engine** | Mobility, Plyo & Iso | Builds complementary plyometrics, isometrics, and mobility/recovery tracks that fit around your primary calendar. |
-| **Coaching Intelligence (1.9) & Adaptive Engine (2.0)** | Readiness & Progression | Tracks fatigue, soreness, and health holds; proposes opt-in aerobic-efficiency progressions; and adjusts recovery doses after missed or high-effort sessions. |
+| Running Engine (1.5) | Endurance and race prep | Weekly volume budgeting, 3:1 deloads, race tapers, time-only beginner run/walk onboarding, pace and HR zone calibration, and quality session construction. |
+| Strength Engine (1.6) | Hypertrophy and force | 1 to 6 day splits, progressive overload, equipment-matched exercise selection, and target RIR/effort cues. |
+| Calisthenics Engine (1.7) | Bodyweight and skills | 1 to 6 day bodyweight and skill progressions with deterministic easier/harder movement swaps. |
+| Hybrid and Conditioning Engine (1.8) | Multi-sport and metabolic | Coordinates combined multi-discipline plans (up to 6 tracks), balancing hard lower-body, plyometric, and interval exposures against daily time caps. |
+| Supporting Coach Engine | Mobility, plyo, and iso | Builds complementary plyometrics, isometrics, and mobility/recovery tracks that fit around your primary calendar. |
+| Coaching Intelligence (1.9) and Adaptive Engine (2.0) | Readiness and progression | Tracks fatigue, soreness, and health holds; proposes opt-in aerobic-efficiency progressions; and adjusts recovery doses after missed or high-effort sessions. |
 
 ---
 
-## Execution, Telemetry & Privacy
+## Execution, Telemetry, and Privacy
 
-- **Workout Hub & Guided Execution** — 45+ guided sessions, progressive multi-week challenges, and a flexible empty set logger with local checkpointing for timers, EMOMs, and confirmed sets.
-- **Read-Only Session Debriefs** — On-device analyzers surface telemetry-backed insights on effort, pacing, terrain, and running dynamics without ever mutating your raw recordings.
-- **Recovery & Biometrics** — Tracks **RHR**, **HRV (overnight rMSSD)**, and **Sleep** baselines right on the Today view.
-- **Garmin Connect & Offline FIT Export** — Optional Garmin Personal API sync plus offline Garmin FIT workout export—all core views work offline and signed-out.
+- **Workout Hub and Guided Execution:** Includes 45+ guided sessions, multi-week challenges, and a flexible empty set logger with local checkpointing for timers, EMOMs, and confirmed sets.
+- **Read-Only Session Debriefs:** On-device analyzers surface observations on effort, pacing, terrain, and running dynamics without altering raw source recordings.
+- **Recovery and Biometrics:** Tracks RHR, HRV (overnight rMSSD), and Sleep baselines on the Today view.
+- **Garmin Connect and Offline FIT Export:** Supports optional Garmin Personal API sync and offline Garmin FIT workout export while keeping all core views functional offline and signed out.
 
 ---
 
 ## Screenshots
 
-*Captured live on an Android Virtual Device (`Pixel 9`, Android 15).*
+*Captured live on a Pixel 9 Android Virtual Device (Android 15).*
 
 <div align="center">
 
@@ -103,11 +105,9 @@ flowchart LR
 
 ---
 
-## Closed-Source & Distribution Notice
+## Closed-Source and Distribution Notice
 
-- **Closed Source:** StrideLab is proprietary software. No source code is hosted in or linked from this repository.
-- **No Public APK:** Installable builds (`.apk` / `.aab`) are not available for download here.
-- **Showcase Purpose:** This repository exists solely to present the product vision, coaching architecture, and UI/UX.
+StrideLab is proprietary software. No source code is hosted in or linked from this repository, and no installable builds (`.apk` or `.aab`) are available here. This repository exists solely as a product and architecture overview.
 
 ---
 
