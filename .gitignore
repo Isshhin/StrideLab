@@ -1,0 +1,17 @@
+# Never commit binaries, APKs, or source code to the public showcase repo
+*.apk
+*.aab
+*.apks
+*.jar
+*.keystore
+*.jks
+*.kt
+*.java
+*.gradle
+*.kts
+*.xml
+*.json
+*.zip
+*.rar
+.DS_Store
+Thumbs.db
